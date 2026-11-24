@@ -42,3 +42,61 @@ backward from the end goal.
 3. Repeat from step 1 for each of them, until your problems are small
     enough that you feel comfortable terminating the design process
     and moving to implementation
+
+
+
+Example: We're tasked with writing a function that can compute the difference
+between two dates (Date 1 and Date 2) in days.
+
+Maybe Date 1 is January 7th, 1964, and maybe Date 2 is March 14th, 1981.
+Then return the difference in days between these two dates.
+
+Not every month has the same number of days.
+
+Not every year has the same number of days. February has 29 days during
+leap years, but 28 days otherwise.
+
+A leap year is a year that's divisible by 4, unless it's divisible
+by 100 but not 400.
+
+Top-down design:
+
+1. First, compute the number days required to get from Date 1 to the very
+     first day (Jan 1) of the subsequent year.
+     Equivalently: The number of days required to get from Date 1 to the
+     very end of the year containing Date 1, and then add 1 to that.
+2. For each year between Date 1 and Date 2 (exclusive), compute the number
+     of days in the year and add it to our running total
+3. Compute the number of days required to get from Jan 1 of the year containing
+     Date 2, to Date 2 itself, add it to our running total. Return.
+
+
+Exception: If Date 1 and Date 2 are already in the same year, we have to
+handle it a different way.
+
+
+
+In order to solve 1) and 3) above, we just need a function that can compute
+the difference in days between two dates (Date 1 and Date 2), with the
+constraint that those two dates are definitely in the same year.
+
+1. Compute the number of days required to get from Date 1 to the
+      first day (the 1st) of the subsequent month.
+      Or, equivalently, the # of days to get to the very end of the current
+      month, then just add 1 to that.
+2. For each month between Date 1 and Date 2 (exclusive), compute the number
+      of days in the month and add it to our running total.
+3. Compute the day of the month that Date 2 is in, minus 1, and add that
+      to our running total
+
+
+To solve some of the above problems, we need to be able to determine whether
+a given year is a leap year. So let's design a function that does that:
+
+1. If the year is divisible by 100 but not 400:
+	return False
+2. Otherwise, if the year is divisible by 4:
+	return True
+3. Otherwise, return False
+
+

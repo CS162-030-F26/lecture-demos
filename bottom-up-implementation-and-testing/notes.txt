@@ -1,0 +1,30 @@
+We like to design things top-down because that's intuitive.
+
+However, we often prefer to implement things bottom-up. This allows
+our code to be testable early on, since low-level functions do not depend
+on anything else.
+
+There is a philosophy in software engineering known as Test Driven
+Development (TDD). Test driven development is software development
+centered around testing. Generally, it's a "test-first" paradigm.
+
+In TDD, you start by writing automated tests. An automated test
+is code that tests other code to make sure it works properly.
+The major advantage of an automated test is that you can keep it
+forever, and run it as many times as you want.
+
+There's a very famous implementation of TDD known as the Red, Green, Refactor
+cycle:
+
+1. Write an automated test for a single behavior of a single component
+      that you have not yet written a test for (or implemented).
+      Red.
+2. Implement the behavior of the component that you just wrote a test for,
+      such that the test passes, WITHOUT breaking other existing passing
+      tests.
+      Green.
+3. Take a step back / zoom out, look at the codebase as a whole
+      and check to see for refactor opportunities. Refactor.
+
+Refactoring: Rewriting code, but not in a way that changes what it does.
+    (reorganizing). More maintainable, readable, scalable, performant.
