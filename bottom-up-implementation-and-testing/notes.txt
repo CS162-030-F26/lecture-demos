@@ -28,3 +28,8 @@ cycle:
 
 Refactoring: Rewriting code, but not in a way that changes what it does.
     (reorganizing). More maintainable, readable, scalable, performant.
+
+
+There's an automated testing framework for Python known as Pytest.
+It's industry-standard.
+
